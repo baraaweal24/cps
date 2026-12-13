@@ -1,0 +1,10 @@
+﻿from pathlib import Path
+p=Path('calculator.js');s=p.read_text(encoding='utf8').replace('lastCalculation=r;',"lastCalculation={...r};for(const key of ['red','wait','yellow','toYellow','yellowWait','count'])if(Number.isFinite(r[key]))r[key]=Number(r[key].toFixed(3));")
+s=s.replace('for(let i=1;i<=target;i++)model.step(arrivalSet.has(i));',"if(model.profile.timeMode==='continuous')model.advance(target,[...arrivalSet]);else for(let i=1;i<=target;i++)model.step(arrivalSet.has(i));")
+p.write_text(s,encoding='utf8')
+p=Path('custom.js');s=p.read_text(encoding='utf8').replace('`${answer.wait}s`','`${Number(answer.wait.toFixed(3))}s`').replace('`${answer.red}s`','`${Number(answer.red.toFixed(3))}s`');p.write_text(s,encoding='utf8')
+p=Path('app.js');s=p.read_text(encoding='utf8').replace('model.step(manual||schedule.has(model.t+1));manual=false;',"model.profile.timeMode==='continuous'?model.advance(1,[...schedule].filter(t=>t>model.t&&t<=model.t+1).concat(manual?[model.t]:[])):model.step(manual||schedule.has(model.t+1));manual=false;");p.write_text(s,encoding='utf8')
+p=Path('enhancements.js');s=p.read_text(encoding='utf8').replace('const r=model.step(manual||schedule.has(model.t+1));',"const r=model.profile.timeMode==='continuous'?model.advance(1,[...schedule].filter(t=>t>model.t&&t<=model.t+1).concat(manual?[model.t]:[])):model.step(manual||schedule.has(model.t+1));");p.write_text(s,encoding='utf8')
+p=Path('index.html');s=p.read_text(encoding='utf8')
+for a,b in [('crossing.js?v=7','crossing.js?v=8'),('custom.css?v=2','custom.css?v=3'),('calculator.js?v=7','calculator.js?v=8'),('enhancements.js?v=6','enhancements.js?v=7')]:s=s.replace(a,b)
+p.write_text(s,encoding='utf8')

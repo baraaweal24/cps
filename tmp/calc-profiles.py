@@ -1,0 +1,10 @@
+﻿from pathlib import Path
+p=Path('calculator.js');s=p.read_text(encoding='utf8')
+s=s.replace("calculateWaiting(Number(raw),$('timeBasis').value)","calculateWaiting(Number(raw),$('timeBasis').value,activeProfileId,$('calcContext')?.value==='sequence'?[...schedule]:[])")
+s=s.replace('عند 60 ثانية','عند ${r.arrival+r.profile.red-r.count} ثانية')
+s=s.replace('ثم 5 ثوانٍ أصفر','ثم ${r.yellowWait} ثوانٍ أصفر').replace('لمدة 5 ثوانٍ.','لمدة ${r.yellowWait} ثوانٍ.').replace('${r.toYellow} + 5 =','${r.toYellow} + ${r.yellowWait} =')
+s=s.replace("const r=lastCalculation;$('mode').value='timing';$('schedule').value=r.arrival;apply();", "const r=lastCalculation;const arrivalSet=$('calcContext')?.value==='sequence'?new Set([...schedule,r.arrival]):new Set([r.arrival]);$('mode').value='timing';$('schedule').value=[...arrivalSet].join(', ');apply();")
+s=s.replace('model.step(i===r.arrival)','model.step(arrivalSet.has(i))')
+p.write_text(s,encoding='utf8')
+p=Path('crossing.js');s=p.read_text(encoding='utf8').replace("function selectExperiment(id){const e=", "function selectExperiment(id){activeProfileId='lecture';if($('profileSelect'))$('profileSelect').value='lecture';const e=")
+p.write_text(s,encoding='utf8')

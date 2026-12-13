@@ -1,0 +1,10 @@
+﻿from pathlib import Path
+p=Path('app.js');s=p.read_text(encoding='utf8').replace('function tick(){','let lastContinuousTick=0;\nfunction tick(){\n const elapsedMs=performance.now()-lastContinuousTick;\n lastContinuousTick=performance.now();\n const duration=running?Math.min(elapsedMs/1000,0.2)*Number($(\'speed\').value):1;')
+s=s.replace("model.advance(1,[...schedule].filter(t=>t>model.t&&t<=model.t+1).concat(manual?[model.t+1]:[]))", "model.advance(duration,[...schedule].filter(t=>t>model.t&&t<=model.t+duration).concat(manual?[model.t]:[]))")
+s=s.replace("timer=setInterval(tick,1000/Number($('speed').value));", "lastContinuousTick=performance.now();timer=setInterval(tick,model.profile.timeMode==='continuous'?50:1000/Number($('speed').value));")
+s=s.replace('String(model.t%60)', 'String(Math.floor(model.t%60))').replace("model.t+' s'", "Number(model.t.toFixed(3))+' s'")
+p.write_text(s,encoding='utf8')
+p=Path('crossing.js');s=p.read_text(encoding='utf8').replace('const progress=walkStart===null?0:Math.min(1,(model.t-walkStart+subTick)/model.walkDuration);',"const progress=walkStart===null?0:Math.min(1,(model.t-walkStart+(model.profile.timeMode==='continuous'?0:subTick))/model.walkDuration);")
+p.write_text(s,encoding='utf8')
+p=Path('custom.css');s=p.read_text(encoding='utf8')+'\n.time-mode-field{display:grid;gap:10px;max-width:470px;margin-bottom:15px}.time-mode-field select{margin:0;width:100%}';p.write_text(s,encoding='utf8')
+p=Path('custom.js');s=p.read_text(encoding='utf8').replace('<p>المقارنة تُفحص بعد تحديث x في كل ثانية. شرط المساواة يحتاج الوصول للقيمة بالضبط، وقد يستمر الانتظار إذا المعدل تخطاها.</p><p>كل خطوة ثانية واحدة وتضيف ẋ إلى x. المعدل صفر يثبّت العداد. الأخضر ينتظر طلب المشاة، وPending يحتفظ بقيمة x ويكمل بمعدله الخاص.</p>','<p>المعدل صفر يثبت x. طلب المشاة المبكر يدخل Pending مع الاحتفاظ بقيمة x.</p>');p.write_text(s,encoding='utf8')

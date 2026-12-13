@@ -1,0 +1,51 @@
+.scene3d {
+  min-height: 410px;
+  height: clamp(410px, 54vw, 590px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #314b49;
+  border-radius: 14px;
+  margin: 12px 0 18px;
+  background: linear-gradient(#0d1628 0%, #263f55 58%, #344950 100%);
+  color: #eef8f6;
+  direction: ltr;
+}
+.scene3d[hidden], #scene[hidden] {display:none}
+.scene3d canvas {position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none}
+.scene3d canvas:active {cursor: grabbing}
+.scene3d-hud, .scene3d-tools, .scene3d-help {position:absolute; z-index:1}
+.scene3d-hud {top:16px; right:16px; display:grid; gap:5px; min-width:135px; text-align:right; direction:rtl; padding:10px 14px; border-radius:10px; background:#101b25ec; border:1px solid #546671; pointer-events:none}
+.scene3d-hud small {font-size:11px; color:#b1c4d2}
+.scene3d-hud strong {font-size:17px; display:flex; align-items:center; gap:8px}
+.scene3d-hud strong::before {content:''; width:9px; height:9px; border-radius:50%; background:var(--lamp); box-shadow:0 0 9px var(--lamp)}
+.scene3d-tools {top:16px; left:16px; display:flex; align-items:center; flex-wrap:wrap; gap:5px}
+.scene3d-tools button {padding:6px 9px; min-height:36px; background:#101b25ed; color:#d4e5ec; border-color:#546671; font-size:12px}
+.scene3d-tools button:hover, .scene3d-tools button[aria-pressed=true] {background:#314956; color:#fff}
+.graphics-quality{display:flex;align-items:center;gap:6px;background:#101b25ed;border:1px solid #546671;border-radius:7px;padding:0 7px;color:#cfdfed;font-size:11px}
+.graphics-quality select{font-size:11px;padding:5px 2px;min-height:34px;background:transparent;border:0;margin:0;max-width:85px;color:#dfedf4}
+.fps-label{font:600 12px 'Segoe UI',sans-serif;padding:8px 10px;background:#111d2aeb;border:1px solid #496075;border-radius:7px;color:#bdd2e3;direction:ltr;min-width:66px;text-align:center}
+.fps-label[data-level=good]{color:#b2ebc6}.fps-label[data-level=low]{color:#efd397}
+.scene3d .scene3d-hud,.scene3d .scene3d-help span,.scene3d .scene3d-tools button,.scene3d .graphics-quality{backdrop-filter:none;background-color:#111e2bf5}
+.scene3d-help {bottom:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; pointer-events:none}
+.scene3d-help span {padding:6px 8px; color:#d9e6e9; background:#101820e8; border-radius:6px; font-size:11px}
+.scene3d:fullscreen {width:100%; height:100%; margin:0; border:0; border-radius:0}
+.scene3d .control-hint {direction:rtl}
+.calculator-link {margin:0; padding:10px 12px; border-radius:8px; border:1px solid #46634d; color:#b2ddbc; font-size:13px; text-decoration:none}
+.calculator-link:hover {background:#254232}
+#waitCalculator {scroll-margin-top:14px}
+.crowd-controls {display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; background:#1b2d24; border:1px solid #35513d; border-radius:10px; padding:12px 16px; margin:10px 0 16px}
+.crowd-controls label {display:flex; align-items:center; gap:14px; color:#dfebdc; font-size:16px}
+.crowd-controls select {min-width:80px; margin:0; font-size:18px; font-weight:bold}
+.crowd-controls p {margin:0; font-size:13px; color:#a9bfa5}
+.scene-success .scene-panel>.section-title h2::after {content:'3D'; display:inline-block; direction:ltr; font:700 11px 'Segoe UI',sans-serif; margin-inline-start:9px; padding:3px 6px; border-radius:5px; color:#9fe2bd; background:#233d32; vertical-align:middle}
+@media(max-width:700px) {
+  .scene3d {height:395px; min-height:0}
+  .scene3d-hud {top:10px; right:9px; padding:7px 8px; min-width:0}
+  .scene3d-hud strong {font-size:13px}
+  .scene3d-hud small {font-size:9px}
+  .scene3d-tools {top:10px; left:9px; max-width:175px}
+  .scene3d-tools button {padding:4px 7px; font-size:11px; min-height:33px}
+  .scene3d-help {left:8px; right:8px; bottom:8px}
+  .scene3d-help span {font-size:10px}
+}

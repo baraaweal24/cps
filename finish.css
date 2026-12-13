@@ -1,0 +1,20 @@
+:root{--ink:#e3eaf4;--muted:#a6b7cc;--line:#2a3a51;--paper:#152033;--green:#84d7c9}
+body{background:#0b121e;color:#e3eaf4}
+.sidebar,header{background:#101a29;border-color:#27364d}
+.toolbar,.panel{background:#131f30;border-color:#2c3d54}
+.model-picker{background:linear-gradient(125deg,#182e44,#142333);border-color:#385678}
+.brand-icon{background:#263e53;color:#a5ded7}.brand small,header small,h1 span{color:#96aac0}
+h1,h2{color:#edf1f9}.nav{color:#adbbcf}.nav.active{background:#22384f;color:#c1e7ed}.nav:hover{background:#203348}
+.badge{background:#223b44;color:#b8d8df}.primary{background:#99ddce;color:#122b2b;border-color:#99ddce}.primary:hover{background:#b5eddf;border-color:#b5eddf}
+button,select,input{background:#1b2a40;border-color:#3b4e69;color:#d9e4f3}button:hover{background:#2a405d;border-color:#7e9dbb}
+.crowd-controls{background:#1a2b3e;border-color:#374d66}.crowd-controls p,.request p{color:#a8bcd0}.crowd-controls label,.request b{color:#dce6f3}
+.state-panel{align-self:start}.state-summary p,.state-panel .state-summary p{color:#b0c1d5}.code{background:#0e1928;border-color:#79b9c4;color:#c0d8ed}.progress-track{background:#2a3a50}.progress-track i{background:#82c9c6}.progress-label{color:#a5bbcf}
+.metrics{border-color:#2b3e54}.metrics div{background:#1b2c41}.metrics small{color:#a8bdd1}.metrics b{color:#c8e4ec}
+.calculator,.model-answers{border-color:#3c5a76}.calc-heading p{color:#adc0d4}.calc-badge{background:#26374d;color:#cbd9ef;border-color:#425976}
+.answer-detail{background:#1a2c41;border-color:#344f6d}.answer-detail b{color:#e1eaf5}.answer-grid span{color:#b8cde1}.main-answer{background:#244653;border-color:#649ba1}.main-answer strong{color:#c0eee2}.main-answer p,.answer-detail p{color:#b1c9d9}.calc-equation{background:#0e1b2b;color:#bbcee2}.calc-equation b{color:#cfebe8}
+.scenarios button{background:#1b2b40;border-color:#34495f}.scenarios button small{color:#afc3d9}.scenarios button.selected{background:#28445a;border-color:#84acbf;box-shadow:inset 0 0 0 1px #84acbf}.scenarios button:hover{background:#263f57;border-color:#8cabc5}
+.expected-result{background:#203c50;border-color:#91bdce;color:#d1e5ef}.check{background:#1b3242;color:#b4dddb}.note,.scene-panel .note,.lower p{color:#a5b7c9}
+th{background:#20334a;color:#bfccdf}td{color:#b5c7dd}td,th{border-color:#2b405a}.event td{background:#203a47;color:#b1dfd9}
+.graphics-quality{backdrop-filter:blur(14px)}.scene3d{border-color:#3d516a}.scene3d-help span,.scene3d-hud,.scene3d-tools button{backdrop-filter:blur(12px)}
+.diagram-panel .node.active rect{fill:#2a425e}.flow-label rect{fill:#192b40}.diagram-key{color:#bfcee0}
+.state-panel .state-summary{padding-bottom:14px}.state-panel .note{font-size:13px}
