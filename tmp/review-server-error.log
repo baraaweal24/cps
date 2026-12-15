@@ -43,3 +43,17 @@
 127.0.0.1 - - [15/Dec/2026 23:43:59] "GET /review-scene.js HTTP/1.1" 304 -
 127.0.0.1 - - [15/Dec/2026 23:43:59] "GET /review.js HTTP/1.1" 304 -
 127.0.0.1 - - [15/Dec/2026 23:49:57] "GET /mouse.html HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 23:53:54] "GET /review.html?sim=battery HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 23:53:54] "GET /review.css HTTP/1.1" 304 -
+127.0.0.1 - - [15/Dec/2026 23:53:54] "GET /review-engine.js HTTP/1.1" 304 -
+127.0.0.1 - - [15/Dec/2026 23:53:54] "GET /review-scene.js HTTP/1.1" 304 -
+127.0.0.1 - - [15/Dec/2026 23:53:54] "GET /review.js HTTP/1.1" 304 -
+127.0.0.1 - - [15/Dec/2026 23:53:55] "GET /mouse.html HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 23:53:55] "GET /mouse.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 23:53:55] "GET /mouse-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 23:53:55] "GET /mouse.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 01:48:51] "GET /mouse.html HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 01:48:51] "GET /mouse.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 01:48:51] "GET /mouse-engine.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 01:48:51] "GET /mouse.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 01:48:51] "GET /review.css HTTP/1.1" 304 -
