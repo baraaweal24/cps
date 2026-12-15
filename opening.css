@@ -6,7 +6,7 @@
 @keyframes intro-exit{0%,76%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes intro-grid{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 -16px}}
 @keyframes intro-line{from{opacity:0;scale:0 1}to{opacity:1;scale:1}}
-.setup-mode .sidebar,.setup-mode .workspace>header,.setup-mode main>:not(.custom-builder){display:none!important}
+.setup-mode .sidebar,.setup-mode .workspace>header,.setup-mode main>:not(.custom-builder):not(.cps-picker){display:none!important}
 .setup-mode .workspace{margin:0!important}.setup-mode main{width:min(1040px,100%);margin:0 auto;padding:clamp(14px,4vw,44px)}.setup-mode .custom-builder{padding:clamp(15px,4vw,38px);background:linear-gradient(140deg,#162d44,#101b2c 75%);box-shadow:0 24px 80px #0005}.setup-mode .custom-builder h1{margin:0;font-size:clamp(24px,4vw,36px)}
 html:not(.setup-mode) .custom-builder{display:none!important}.setup-mode #customForm:not([hidden]),.setup-mode #customPreview:not([hidden]),html:not(.setup-mode) .simulation-grid:not([hidden]){animation:step-appear .36s ease-out both}
 .toolbar label:has(#mode),.quick-values:empty{display:none}
@@ -18,3 +18,5 @@ html:not(.setup-mode) .custom-builder{display:none!important}.setup-mode #custom
 .opening.intro-leaving{opacity:0}.intro-leaving .opening-title{animation:none;opacity:0;transform:translateY(-22px) scale(1.04);filter:blur(5px)}
 @keyframes opening-enter{from{opacity:0;transform:translateY(24px) scale(.94);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.opening{display:grid;transition:opacity .2s}.opening-grid,.opening-line,.intro-playing .opening-title{animation:none}.intro-leaving .opening-title{transform:none;filter:none}}
+
+.cps-picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cps-picker a{padding:9px 13px;text-decoration:none;border:1px solid #405b75;background:#172b41;color:#e2eef9;border-radius:8px}.cps-picker a[aria-current=page]{background:#a7e8d3;color:#102c29;font-weight:650}
