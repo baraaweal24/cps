@@ -1,5 +1,5 @@
 (() => {
-  const states = [['red', 'أحمر'], ['green', 'أخضر'], ['pending', 'Pending'], ['yellow', 'أصفر']];
+  const states = [['red', 'أحمر'], ['green', 'أخضر'], ['pending', 'انتظار'], ['yellow', 'أصفر']];
   const comparisons = { gte: '≥ أكبر من أو يساوي', gt: '> أكبر من', lte: '≤ أصغر من أو يساوي', lt: '< أصغر من', eq: '= يساوي' };
   const symbols = { gte: '≥', gt: '>', lte: '≤', lt: '<', eq: '=' };
   const limits = { red: 60, green: 60, pending: 60, yellow: 5 };
@@ -12,10 +12,10 @@
       <form id="customForm"><label class="time-mode-field">نوع الزمن<select name="timeMode"><option value="discrete">متقطع · خطوة كل ثانية</option><option value="continuous">هجين بزمن مستمر · ẋ = dx/dt</option></select></label><p id="timeModeHelp"></p>
         <div class="builder-grid">${states.map(([id, name]) => `<fieldset class="edit-${id}"><legend>${name}</legend><label>نوع المقارنة<select name="${id}Operator">${Object.entries(comparisons).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select></label><label>حد الانتقال x<input required name="${id}" type="number" min="0" max="600" step="0.01" value="${limits[id]}"></label><label>معدل العداد ẋ<input required name="${id}Rate" type="number" min="0" max="20" step="0.01" value="1"></label></fieldset>`).join('')}</div>
         <div class="builder-inputs"><label>حالة البداية<select name="initialState">${states.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label><label>قيمة x عند البداية<input required name="initialCount" type="number" min="0" max="600" step="0.01" value="0"></label><label>وصول المشاة بالثواني<input name="arrivals" dir="ltr" value="30, 90, 120, 140, 260" placeholder="30, 90, 120"></label></div>
-        <p>المعدل صفر يثبت x. طلب المشاة المبكر يدخل Pending مع الاحتفاظ بقيمة x.</p>
+        <p>المعدل صفر يثبت x. طلب المشاة المبكر يدخل حالة الانتظار مع الاحتفاظ بقيمة x.</p>
         <p id="builderError" role="alert"></p><div class="experiment-actions"><button class="primary" type="submit">راجع الإعدادات ←</button><button type="reset">استرجع القيم الافتراضية</button></div>
       </form>
-      <div id="customPreview" hidden><h3>شكل المسألة</h3><div id="customQuestion"></div><div class="experiment-actions"><button id="runCustom" class="primary">ابدأ المحاكاة في 3D</button><button id="editCustom">عدّل المدخلات</button></div></div>
+      <div id="customPreview" hidden><h3>ملخص التجربة</h3><div id="customQuestion"></div><div class="experiment-actions"><button id="runCustom" class="primary">ابدأ المحاكاة</button><button id="editCustom">عدّل المدخلات</button></div></div>
     </div>`;
   document.querySelector('.toolbar').before(builder);
   const form = $('customForm');
@@ -41,6 +41,7 @@
   editSettings.textContent = 'عدّل المدخلات';
   document.querySelector('.toolbar').prepend(editSettings);
   editSettings.onclick = () => {
+    tab('simulation');
     pause();
     document.documentElement.classList.add('setup-mode');
     goToStep(1);
@@ -151,9 +152,9 @@
   const baseRender = render;
   render = function () {
     baseRender();
-    const custom = activeProfileId === 'custom' && currentTab === 'simulation';
-    controls.hidden = !custom;
-    results.hidden = !custom || !results.dataset.ready;
+    const custom = activeProfileId === 'custom';
+    controls.hidden = !custom || currentTab !== 'simulation';
+    results.hidden = !custom || currentTab !== 'calculator' || !results.dataset.ready;
     $('timeBasis').options[1].disabled = activeProfileId === 'custom';
     if (activeProfileId !== 'custom') return;
     const rate = model.rate();

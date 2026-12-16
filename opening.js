@@ -7,6 +7,10 @@ function dismissOpening() {
   document.querySelector('.custom-builder h1')?.focus({ preventScroll: true });
 }
 function startOpening() {
+  if (!document.documentElement.classList.contains('setup-mode')) {
+    opening.remove();
+    return;
+  }
   document.querySelector('.workspace')?.setAttribute('inert', '');
   requestAnimationFrame(() => requestAnimationFrame(() => {
     opening.classList.add('intro-playing');
